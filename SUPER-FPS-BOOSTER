@@ -1,0 +1,28 @@
+--⚡ Roblox Fix Lag Script - Xóa hiệu ứng 1000% ⚡
+-- Script này sẽ xóa toàn bộ hiệu ứng (particles, lighting, textures thừa)
+
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") then
+        obj:Destroy()
+    end
+end
+
+-- Xóa hiệu ứng ánh sáng
+for _, obj in pairs(game:GetService("Lighting"):GetChildren()) do
+    if obj:IsA("BloomEffect") or obj:IsA("BlurEffect") or obj:IsA("ColorCorrectionEffect") or obj:IsA("SunRaysEffect") or obj:IsA("DepthOfFieldEffect") then
+        obj:Destroy()
+    end
+end
+
+-- Giảm chất lượng texture
+sethiddenproperty(game:GetService("Workspace"), "InterpolationThrottling", Enum.InterpolationThrottlingMode.Disabled)
+settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+
+-- Xóa decal / texture để nhẹ hơn
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj:IsA("Decal") or obj:IsA("Texture") then
+        obj:Destroy()
+    end
+end
+
+print("✅ Fix lag thành công! Hiệu ứng đã được xóa 1000%!")
